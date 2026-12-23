@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #0c0e12;
+    color: #f2f4f8;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0c0e12;
+    color: #f2f4f8;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #22c55e;
+    outline-offset: 2px;
+  }
+}
+
+/* Transparency checkerboard matching dark creative studio tools */
+.checkerboard-dark {
+  background-color: #161a22;
+  background-image:
+    linear-gradient(45deg, #212632 25%, transparent 25%),
+    linear-gradient(-45deg, #212632 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #212632 75%),
+    linear-gradient(-45deg, transparent 75%, #212632 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.checkerboard-light {
+  background-color: #eceff4;
+  background-image:
+    linear-gradient(45deg, #d7dce5 25%, transparent 25%),
+    linear-gradient(-45deg, #d7dce5 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d7dce5 75%),
+    linear-gradient(-45deg, transparent 75%, #d7dce5 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.checkerboard-sm {
+  background-color: #161a22;
+  background-image:
+    linear-gradient(45deg, #222836 25%, transparent 25%),
+    linear-gradient(-45deg, #222836 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #222836 75%),
+    linear-gradient(-45deg, transparent 75%, #222836 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
+
+/* Custom sleek range slider for dark studio UI */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #282e3b;
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #22c55e;
+  border: 2px solid #0c0e12;
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #22c55e;
+  border: 2px solid #0c0e12;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

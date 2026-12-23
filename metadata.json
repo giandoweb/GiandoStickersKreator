@@ -1,0 +1,6 @@
+{
+  "name": "StickerGrid WA",
+  "description": "Genera, ritaglia e prepara pacchetti da 9 sticker trasparenti 512x512 px per WhatsApp a partire da una foto, con supporto BYOK Gemini e strumenti locali nel browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
