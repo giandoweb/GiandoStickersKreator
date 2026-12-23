@@ -44,7 +44,7 @@ Il progetto è configurato con `base: './'` in `vite.config.ts` e include `publi
    npm run build
    ```
 2. Pubblica la cartella `dist/` su GitHub Pages:
-   - **Opzione A (GitHub Actions consigliata)**: aggiungi un workflow in `.github/workflows/deploy.yml` che esegue `npm ci && npm run build` e pubblica `./dist` con `actions/deploy-pages@v4`.
+   - **Opzione A (GitHub Actions consigliata)**: il workflow `.github/workflows/deploy.yml` è già incluso (Node 22 + installazione automatica compatibile anche senza `package-lock.json`). Vai in *Settings → Pages → Build and deployment → Source* e seleziona **GitHub Actions**.
    - **Opzione B (Branch `gh-pages`)**: pubblica i contenuti di `dist/` sul branch `gh-pages` e attivalo in *Settings → Pages*.
 
 ## Note sulla privacy (BYOK)
